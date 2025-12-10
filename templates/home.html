@@ -1,0 +1,240 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<section class="hero" id="home">
+    <div class="container">
+        <h1>Welcome to OMREC</h1>
+        <p>Where moving becomes Seamless...</p>
+        <a href="#about" class="btn-hero">Get to Know Us</a>
+    </div>
+</section>
+
+<main class="container my-5">
+    <section id="about">
+        <h2>About Us</h2>
+        <div class="row">
+            <div class="col-lg-8">
+                <p class="lead">At OMREC Movers, we understand that moving is more than just transporting belongings from one place to another—it's about transitioning to a new chapter of your life with ease and confidence.</p>
+                <p>With years of experience in the moving and relocation industry, we've built our reputation on reliability, professionalism, and customer satisfaction. Our dedicated team of moving specialists is committed to making your move as smooth and stress-free as possible.</p>
+                <p>Whether you're moving across town or across the country, we treat your possessions with the same care and attention we would give our own. Your peace of mind is our priority.</p>
+            </div>
+            <div class="col-lg-4">
+                <div class="contact-info">
+                    <h5>Why Choose Us?</h5>
+                    <ul>
+                        <li>Licensed and Insured</li>
+                        <li>Professional Team</li>
+                        <li>Affordable Rates</li>
+                        <li>24/7 Support</li>
+                        <li>Damage-Free Guarantee</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services">
+        <h2>Our Services</h2>
+        <p class="lead mb-4">We offer a variety of moving services to cater to your needs.</p>
+        
+        <div class="row g-4">
+            <div class="col-md-4">
+                <div class="service-card">
+                    <img src="{% static 'images/packing.webp' %}" alt="Packing and Unpacking Services">
+                    <h3>Packing and Unpacking</h3>
+                    <p>We provide professional packing and unpacking services to ensure your belongings are safe during the move. Our team uses high-quality materials and proven techniques to protect your items.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="service-card">
+                    <img src="{% static 'images/loading.webp' %}" alt="Loading and Unloading Services">
+                    <h3>Loading and Unloading</h3>
+                    <p>Our team handles the heavy lifting, ensuring your items are loaded and unloaded with care. We use specialized equipment and techniques to prevent damage to your belongings and property.</p>
+                </div>
+            </div>
+            
+            <div class="col-md-4">
+                <div class="service-card">
+                    <img src="{% static 'images/transport.webp' %}" alt="Transportation Services">
+                    <h3>Transportation</h3>
+                    <p>We offer reliable transportation services to get your belongings to your new location on time. Our fleet of modern vehicles ensures safe and efficient delivery of your possessions.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="quote" style="background: linear-gradient(135deg, #ff4500 0%, #ff6347 100%); color: white; border-radius: 15px; padding: 40px; box-shadow: 0 8px 25px rgba(255, 69, 0, 0.4);">
+        <div class="text-center mb-4">
+            <h2 style="color: white;"><i class="bi bi-calculator"></i> Get Instant Quote</h2>
+            <p class="lead" style="color: rgba(255,255,255,0.9);">Calculate your moving cost in seconds!</p>
+        </div>
+        
+        <form id="quoteCalculator" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label fw-bold">House Size</label>
+                <select class="form-select form-select-lg" id="houseSizeHome" required>
+                    <option value="">Select size...</option>
+                    <option value="3000">Studio Apartment - Base: KES 3,000</option>
+                    <option value="5000">1 Bedroom - Base: KES 5,000</option>
+                    <option value="8000">2 Bedroom - Base: KES 8,000</option>
+                    <option value="12000">3 Bedroom - Base: KES 12,000</option>
+                    <option value="15000">4+ Bedroom - Base: KES 15,000</option>
+                    <option value="20000">Office/Commercial - Base: KES 20,000</option>
+                </select>
+            </div>
+            
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Distance (kilometers)</label>
+                <input type="number" class="form-control form-control-lg" id="distanceHome" 
+                        placeholder="e.g., 15" min="1" max="500" required>
+                <small style="color: rgba(255,255,255,0.8);">+ KES 50 per km after 10km</small>
+            </div>
+            
+            <div class="col-md-4">
+                <label class="form-label fw-bold">Floor Level</label>
+                <input type="number" class="form-control form-control-lg" id="floorLevelHome" 
+                        placeholder="e.g., 3" min="0" max="50" required>
+                <small style="color: rgba(255,255,255,0.8);">+ KES 500 per floor</small>
+            </div>
+            
+            <div class="col-12 text-center">
+                <button type="submit" class="btn btn-light btn-lg px-5" style="font-weight: bold;">
+                    <i class="bi bi-calculator"></i> Calculate My Quote
+                </button>
+            </div>
+        </form>
+        
+        <div id="quoteResultHome" style="display: none; background-color: white; color: #ff4500; border-radius: 10px; padding: 30px; margin-top: 30px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">
+            <h3 style="color: #ff4500; margin-bottom: 15px;">
+                <i class="bi bi-currency-exchange"></i> Your Estimated Cost
+            </h3>
+            <div style="font-size: 3rem; font-weight: bold; color: #ff4500;" id="totalAmountHome">
+                KES 0
+            </div>
+            <p style="color: #666; margin-top: 15px;">
+                This is an estimate. Final price may vary based on specific requirements.
+            </p>
+            <a href="{% url 'quote_calculator' %}" class="btn btn-hero btn-lg mt-3">
+                <i class="bi bi-check-circle"></i> Save & Book This Quote
+            </a>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>Contact Us</h2>
+        <p class="lead mb-4">Get in touch with us to schedule your move.</p>
+        
+        <div class="row">
+            <div class="col-lg-6">
+                <form method="post" action="{% url 'contact' %}" novalidate>
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Full Name</label>
+                        <input type="text" class="form-control" id="name" name="name" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="email" class="form-label">Email Address</label>
+                        <input type="email" class="form-control" id="email" name="email" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="phone" class="form-label">Phone Number (254XXXXXXXXX)</label>
+                        <input type="tel" class="form-control" id="phone" name="phone" placeholder="254712345678" pattern="254[0-9]{9}" title="Phone must be in 254XXXXXXXXX format" required>
+                    </div>
+                    <div class="mb-3">
+                        <label for="message" class="form-label">Message</label>
+                        <textarea class="form-control" id="message" name="message" rows="4" placeholder="Tell us about your moving needs: where from, where to, what items, preferred date..." required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-hero">Send Message</button>
+                </form>
+            </div>
+            
+            <div class="col-lg-6">
+                <div class="contact-info">
+                    <h5>Get In Touch</h5>
+                    <p><strong>Phone:</strong> +254 XXX XXX XXX</p>
+                    <p><strong>Email:</strong> info@omrecmovers.com</p>
+                    <p><strong>Address:</strong> Nairobi, Kenya</p>
+                    <p><strong>Hours:</strong> Mon-Sat: 8AM - 6PM</p>
+                    
+                    <h5 class="mt-4">Follow Us</h5>
+                    <div class="social-icons">
+                        <a href="#" class="social-icon" title="Facebook">
+                            <i class="bi bi-facebook"></i>
+                        </a>
+                        <a href="https://x.com/yne_chillai" class="social-icon" title="Twitter">
+                            <i class="bi bi-twitter-x"></i>
+                        </a>
+                        <a href="#" class="social-icon" title="Instagram">
+                            <i class="bi bi-instagram"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    // Quote Calculator on Homepage
+    document.getElementById('quoteCalculator').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        const houseSize = parseInt(document.getElementById('houseSizeHome').value) || 0;
+        const distance = parseInt(document.getElementById('distanceHome').value) || 0;
+        const floorLevel = parseInt(document.getElementById('floorLevelHome').value) || 0;
+        
+        // Validate inputs
+        if (!houseSize) {
+            alert('Please select a house size');
+            return;
+        }
+        
+        // Calculate costs (Aligned with server-side logic: KES 50 per km after first 10km)
+        const distanceChargeRate = 50; // KES 50 per km
+        const freeDistance = 10; // First 10km free
+        
+        const chargeableDistance = Math.max(0, distance - freeDistance);
+        const distanceCost = chargeableDistance * distanceChargeRate;
+        
+        const floorCost = floorLevel * 500;
+        const total = houseSize + distanceCost + floorCost;
+        
+        // Display result with animation
+        const resultDiv = document.getElementById('quoteResultHome');
+        const amountSpan = document.getElementById('totalAmountHome');
+        
+        amountSpan.textContent = `KES ${total.toLocaleString()}`;
+        resultDiv.style.display = 'block';
+        
+        // Smooth scroll to result
+        resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        
+        // Add a little animation
+        resultDiv.style.animation = 'none';
+        setTimeout(() => {
+            resultDiv.style.animation = 'fadeInScale 0.5s ease-out';
+        }, 10);
+    });
+    
+    // Add animation styles
+    const style = document.createElement('style');
+    style.textContent = `
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+    `;
+    document.head.appendChild(style);
+</script>
+{% endblock %}
+

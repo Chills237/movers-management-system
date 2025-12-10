@@ -1,0 +1,57 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login - OMREC Movers{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background-color: aliceblue; min-height: 80vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4" style="color: orangered;">
+                            <i class="bi bi-box-arrow-in-right"></i> Login
+                        </h2>
+                        
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control form-control-lg" 
+                                       id="username" name="username" required autofocus>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Password</label>
+                                <input type="password" class="form-control form-control-lg" 
+                                       id="password" name="password" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-hero w-100 btn-lg">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </button>
+                        </form>
+                        
+                        <hr class="my-4">
+                        
+                        <p class="text-center mb-0">
+                            Don't have an account? 
+                            <a href="{% url 'register' %}" style="color: orangered; font-weight: bold;">
+                                Register here
+                            </a>
+                        </p>
+                        
+                        <p class="text-center mt-3">
+                            <a href="{% url 'home' %}" class="text-muted">
+                                <i class="bi bi-arrow-left"></i> Back to Home
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

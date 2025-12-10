@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Confirm Booking - OMREC Movers{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background-color: aliceblue; min-height: 80vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4" style="color: orangered;">
+                            <i class="bi bi-check-circle"></i> Confirm Your Booking
+                        </h2>
+                        
+                        <div class="alert alert-info">
+                            <i class="bi bi-info-circle"></i> 
+                            You're about to convert this quote into a booking. Review the details below.
+                        </div>
+
+                        <!-- Quote Details -->
+                        <div class="card mb-4" style="background-color: #f8f9fa;">
+                            <div class="card-body">
+                                <h5 style="color: orangered;">Quote Details</h5>
+                                <div class="row mt-3">
+                                    <div class="col-md-6">
+                                        <p class="mb-2"><strong>Quote ID:</strong> {{ quote.get_short_id }}</p>
+                                        <p class="mb-2"><strong>Name:</strong> {{ quote.name }}</p>
+                                        <p class="mb-2"><strong>Email:</strong> {{ quote.email }}</p>
+                                        <p class="mb-2"><strong>Phone:</strong> {{ quote.phone }}</p>
+                                    </div>
+                                    <div class="col-md-6">
+                                        <p class="mb-2"><strong>House Size:</strong> {{ quote.house_size }}</p>
+                                        <p class="mb-2"><strong>Distance:</strong> {{ quote.distance }} km</p>
+                                        <p class="mb-2"><strong>Floor Level:</strong> {{ quote.floor_level }}</p>
+                                    </div>
+                                </div>
+                                <hr>
+                                <h4 class="text-center mb-0" style="color: orangered;">
+                                    Total: KES {{ quote.estimated_amount|floatformat:2 }}
+                                </h4>
+                            </div>
+                        </div>
+
+                        <!-- Booking Form -->
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="mb-3">
+                                <label for="message" class="form-label">
+                                    Additional Details <small class="text-muted">(Optional)</small>
+                                </label>
+                                <textarea class="form-control" id="message" name="message" rows="4" 
+                                          placeholder="Any special requirements or additional information about your move..."></textarea>
+                                <small class="text-muted">
+                                    e.g., Specific pickup/delivery times, fragile items, parking restrictions, etc.
+                                </small>
+                            </div>
+
+                            <div class="alert alert-warning">
+                                <i class="bi bi-exclamation-triangle"></i> 
+                                <strong>Important:</strong> By confirming this booking, you'll be able to proceed to payment. 
+                                Our team will contact you to confirm the details.
+                            </div>
+
+                            <div class="d-grid gap-2">
+                                <button type="submit" class="btn btn-hero btn-lg">
+                                    <i class="bi bi-check-circle"></i> Confirm & Create Booking
+                                </button>
+                                <a href="{% url 'quotes_dashboard' %}" class="btn btn-outline-secondary">
+                                    <i class="bi bi-arrow-left"></i> Back to Quotes
+                                </a>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

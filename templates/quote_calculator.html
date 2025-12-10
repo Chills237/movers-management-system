@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}Get a Moving Quote - OMREC Movers{% endblock %}
+
+{% block content %}
+<section class="py-5 bg-light">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <h2 class="text-center mb-4">Instant Moving Quote</h2>
+                <p class="text-center text-muted lead mb-5">Tell us about your move and get an estimated price in seconds.</p>
+
+                {% if calculated_quote %}
+                    <div class="alert alert-success text-center">
+                        <h4><i class="bi bi-check-circle"></i> Your Quote: KES {{ calculated_quote.estimated_amount|floatformat:0 }}</h4>
+                        <p>We've saved this quote to your account. You can now proceed to book your move.</p>
+                        
+                        <a href="{% url 'convert_quote_to_booking' calculated_quote.quote_id %}" class="btn btn-success btn-lg mt-3">
+                            <i class="bi bi-truck"></i> Book This Move Now
+                        </a>
+                        <p class="mt-2 mb-0">
+                            <a href="{% url 'quotes_dashboard' %}" class="alert-link">View all saved quotes →</a>
+                        </p>
+                    </div>
+                {% endif %}
+
+                <form method="post" class="bg-white p-5 rounded shadow">
+                    {% csrf_token %}
+                    
+                    <h4 class="mb-4"><i class="bi bi-geo-alt"></i> Move Details</h4>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-6">
+                            <label class="form-label">From Location</label>
+                            {{ form.from_location|add_class:"form-control" }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">To Location</label>
+                            {{ form.to_location|add_class:"form-control" }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Distance (km)</label>
+                            {{ form.distance|add_class:"form-control" }}
+                            <small class="text-muted">e.g. 15</small>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">House Size</label> 
+                            {{ form.house_size|add_class:"form-control" }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Floor Level</label>
+                            {{ form.floor_level|add_class:"form-control" }}
+                        </div>
+                    </div>
+
+                    {% if not user.is_authenticated %}
+                    <h4 class="mb-4"><i class="bi bi-person"></i> Contact Information (Required to save your quote)</h4>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-4">
+                            <label class="form-label">Your Name</label>
+                            {{ form.name|add_class:"form-control" }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Email</label>
+                            {{ form.email|add_class:"form-control" }}
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Phone Number</label>
+                            {{ form.phone|add_class:"form-control" }}
+                        </div>
+                    </div>
+                    {% endif %}
+
+                    <div class="text-center">
+                        <button type="submit" class="btn btn-hero btn-lg px-5">
+                            <i class="bi bi-calculator"></i> Calculate Quote
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

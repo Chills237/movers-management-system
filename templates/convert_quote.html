@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% load widget_tweaks %}
+
+{% block title %}Book Your Move - OMREC Movers{% endblock %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <h2 class="text-center mb-4"><i class="bi bi-truck"></i> Confirm Your Booking</h2>
+                
+                <div class="card shadow mb-5">
+                    <div class="card-header bg-primary text-white">
+                        <h5 class="mb-0"><i class="bi bi-receipt"></i> Your Quote Summary</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <p><strong>From:</strong> {{ quote.from_location }}</p>
+                                <p><strong>To:</strong> {{ quote.to_location }}</p>
+                                <p><strong>Distance:</strong> {{ quote.distance }} km</p>
+                            </div>
+                            <div class="col-md-6 text-md-end">
+                                <p><strong>Bedrooms:</strong> {{ quote.bedrooms }}</p>
+                                <p><strong>Extra Services:</strong> {{ quote.extra_services|default:"None" }}</p>
+                                <h4 class="text-primary">Total: KES {{ quote.amount|floatformat:0 }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <form method="post" class="bg-white p-5 rounded shadow">
+                    {% csrf_token %}
+                    
+                    <h4 class="mb-4"><i class="bi bi-calendar-event"></i> Booking Details</h4>
+                    <div class="row g-4">
+                        <div class="col-md-6">
+                            <label class="form-label">Preferred Move Date</label>
+                            {{ form.move_date|add_class:"form-control" }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Pickup Address</label>
+                            {{ form.pickup_address|add_class:"form-control" }}
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Delivery Address</label>
+                            {{ form.delivery_address|add_class:"form-control" }}
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label">Additional Notes (Optional)</label>
+                            {{ form.notes|add_class:"form-control" }}
+                        </div>
+                    </div>
+
+                    <div class="text-center mt-5">
+                        <button type="submit" class="btn btn-success btn-lg px-5 me-3">
+                            <i class="bi bi-check2-circle"></i> Confirm Booking
+                        </button>
+                        <a href="{% url 'quotes_dashboard' %}" class="btn btn-outline-secondary btn-lg px-5">
+                            <i class="bi bi-arrow-left"></i> Cancel
+                        </a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

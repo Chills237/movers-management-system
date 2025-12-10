@@ -1,0 +1,91 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Register - OMREC Movers{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background-color: aliceblue; min-height: 80vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4" style="color: orangered;">
+                            <i class="bi bi-person-plus"></i> Create Account
+                        </h2>
+                        
+                        <form method="post">
+                            {% csrf_token %}
+                            
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <label for="first_name" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" 
+                                           id="first_name" name="first_name" required>
+                                </div>
+                                
+                                <div class="col-md-6 mb-3">
+                                    <label for="last_name" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" 
+                                           id="last_name" name="last_name" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="email" class="form-label">Email Address</label>
+                                <input type="email" class="form-control" 
+                                       id="email" name="email" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">Phone Number</label>
+                                <input type="tel" class="form-control" 
+                                       id="phone" name="phone" 
+                                       placeholder="254712345678" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Username</label>
+                                <input type="text" class="form-control" 
+                                       id="username" name="username" required>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password1" class="form-label">Password</label>
+                                <input type="password" class="form-control" 
+                                       id="password1" name="password1" required>
+                                <small class="text-muted">At least 8 characters</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password2" class="form-label">Confirm Password</label>
+                                <input type="password" class="form-control" 
+                                       id="password2" name="password2" required>
+                            </div>
+                            
+                            <button type="submit" class="btn btn-hero w-100 btn-lg">
+                                <i class="bi bi-person-plus"></i> Create Account
+                            </button>
+                        </form>
+                        
+                        <hr class="my-4">
+                        
+                        <p class="text-center mb-0">
+                            Already have an account? 
+                            <a href="{% url 'login' %}" style="color: orangered; font-weight: bold;">
+                                Login here
+                            </a>
+                        </p>
+                        
+                        <p class="text-center mt-3">
+                            <a href="{% url 'home' %}" class="text-muted">
+                                <i class="bi bi-arrow-left"></i> Back to Home
+                            </a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,207 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Admin Dashboard - OMREC Movers{% endblock %}
+
+{% block extra_css %}
+<style>
+.booking-card {
+    border-left: 4px solid orangered;
+    transition: transform 0.2s;
+}
+.booking-card:hover {
+    transform: translateX(5px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+}
+.status-badge {
+    font-size: 0.9rem;
+    padding: 5px 12px;
+}
+.admin-controls {
+    background-color: #f8f9fa;
+    padding: 15px;
+    border-radius: 8px;
+    margin-top: 15px;
+}
+</style>
+{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background-color: aliceblue; min-height: 80vh;">
+    <div class="container">
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 style="color: orangered;">
+                <i class="bi bi-speedometer2"></i> Admin Dashboard
+            </h1>
+            <a href="{% url 'home' %}" class="btn btn-outline-secondary">
+                <i class="bi bi-house"></i> Back to Home
+            </a>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h3 style="color: orangered;">{{ bookings.count }}</h3>
+                        <p class="mb-0">Total Bookings</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h3 class="text-warning">
+                            {{ pending_count|default:bookings.count }}
+                        </h3>
+                        <p class="mb-0">Pending Payment</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h3 class="text-success">0</h3>
+                        <p class="mb-0">Paid</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-3">
+                <div class="card text-center shadow-sm">
+                    <div class="card-body">
+                        <h3 class="text-primary">0</h3>
+                        <p class="mb-0">Completed</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <div class="btn-group" role="group">
+                <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary {% if not current_filter %}active{% endif %}">
+                    All Bookings
+                </a>
+
+                {% for status_code, status_name in status_choices %}
+                <a href="{% url 'admin_dashboard' %}?status={{ status_code }}"
+                   class="btn btn-outline-secondary {% if current_filter == status_code %}active{% endif %}">
+                    {{ status_name }}
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if bookings %}
+            {% for booking in bookings %}
+            <div class="card booking-card shadow-sm mb-3">
+                <div class="card-body">
+                    <div class="row">
+
+                        <div class="col-md-8">
+                            <h5 class="card-title" style="color: orangered;">
+                                Booking #{{ booking.get_short_id }}
+                                <span class="badge status-badge
+                                    {% if booking.status == 'pending' %}bg-warning
+                                    {% elif booking.status == 'paid' %}bg-success
+                                    {% elif booking.status == 'completed' %}bg-primary
+                                    {% elif booking.status == 'cancelled' %}bg-danger
+                                    {% else %}bg-secondary
+                                    {% endif %}">
+                                    {{ booking.get_status_display }}
+                                </span>
+                            </h5>
+
+                            <div class="row mt-3">
+                                <div class="col-md-6">
+                                    <p class="mb-1"><strong><i class="bi bi-person"></i> Name:</strong> {{ booking.name }}</p>
+                                    <p class="mb-1"><strong><i class="bi bi-envelope"></i> Email:</strong> {{ booking.email }}</p>
+                                    <p class="mb-1"><strong><i class="bi bi-phone"></i> Phone:</strong> {{ booking.phone }}</p>
+                                </div>
+
+                                <div class="col-md-6">
+                                    {% if booking.house_size %}
+                                    <p class="mb-1"><strong><i class="bi bi-house"></i> House:</strong> {{ booking.get_house_size_display }}</p>
+                                    {% endif %}
+
+                                    {% if booking.from_location %}
+                                    <p class="mb-1"><strong><i class="bi bi-geo-alt"></i> From:</strong> {{ booking.from_location }}</p>
+                                    <p class="mb-1"><strong><i class="bi bi-geo"></i> To:</strong> {{ booking.to_location }}</p>
+                                    {% endif %}
+
+                                    {% if booking.move_date %}
+                                    <p class="mb-1"><strong><i class="bi bi-calendar"></i> Date:</strong> {{ booking.move_date|date:"M d, Y" }}</p>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <p class="mt-2 mb-0"><strong>Details:</strong> {{ booking.message|truncatewords:30 }}</p>
+                            <p class="text-muted small mb-0">Created: {{ booking.created_at|date:"M d, Y H:i" }}</p>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="admin-controls">
+
+                                <div class="mb-3">
+                                    <h4 style="color: orangered;">KES {{ booking.estimated_amount|floatformat:2 }}</h4>
+
+                                    <form method="post" action="{% url 'update_booking_price' booking.booking_id %}" class="d-flex gap-2">
+                                        {% csrf_token %}
+                                        <input type="number" name="amount" class="form-control form-control-sm"
+                                               placeholder="New amount" step="0.01" min="0">
+                                        <button type="submit" class="btn btn-sm btn-outline-primary" title="Update Price">
+                                            <i class="bi bi-check"></i>
+                                        </button>
+                                    </form>
+                                </div>
+
+                                <form method="post" action="{% url 'update_booking_status' booking.booking_id %}">
+                                    {% csrf_token %}
+                                    <div class="mb-2">
+                                        <label class="form-label small">Update Status:</label>
+                                        <select name="status" class="form-select form-select-sm" onchange="this.form.submit()">
+                                            {% for status_code, status_name in status_choices %}
+                                            <option value="{{ status_code }}" {% if booking.status == status_code %}selected{% endif %}>
+                                                {{ status_name }}
+                                            </option>
+                                            {% endfor %}
+                                        </select>
+                                    </div>
+                                </form>
+
+                                <div class="d-grid gap-2 mt-3">
+                                    <button class="btn btn-sm btn-success" disabled>
+                                        <i class="bi bi-phone"></i> Send SMS
+                                    </button>
+
+                                    <button class="btn btn-sm btn-info" disabled>
+                                        <i class="bi bi-file-pdf"></i> Generate Receipt
+                                    </button>
+
+                                    <form method="post" action="{% url 'admin_delete_booking' booking.booking_id %}"
+                                          onsubmit="return confirm('ADMIN CONFIRMATION: PERMANENTLY delete Booking #{{ booking.get_short_id }}?');">
+                                        {% csrf_token %}
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">
+                                            <i class="bi bi-trash"></i> Delete
+                                        </button>
+                                    </form>
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+        <div class="alert alert-info text-center">
+            <h4>No bookings found</h4>
+            <p>No bookings match the current filter.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

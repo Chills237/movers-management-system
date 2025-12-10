@@ -1,0 +1,86 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Payment - OMREC Movers{% endblock %}
+
+{% block content %}
+<section class="py-5" style="background-color: aliceblue; min-height: 80vh;">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card shadow-lg">
+                    <div class="card-body p-5">
+                        <h2 class="text-center mb-4" style="color: orangered;">
+                            <i class="bi bi-credit-card"></i> Make Payment
+                        </h2>
+                        
+                        <div class="mb-4 p-3" style="background-color: #f8f9fa; border-radius: 8px;">
+                            <h5 style="color: orangered;">Booking Details</h5>
+                            <p class="mb-1"><strong>Booking ID:</strong> {{ booking.get_short_id }}</p>
+                            <p class="mb-1"><strong>Name:</strong> {{ booking.name }}</p>
+                            <p class="mb-1"><strong>Phone:</strong> {{ booking.phone }}</p>
+                            <hr>
+                            <h4 style="color: orangered;">
+                                Amount: KES {{ booking.estimated_amount|floatformat:2 }}
+                            </h4>
+                        </div>
+
+                        <form method="post" id="paymentForm">
+                            {% csrf_token %}
+                            <div class="mb-3">
+                                <label for="phone" class="form-label">M-Pesa Phone Number</label>
+                                <input type="tel" class="form-control form-control-lg" 
+                                       id="phone" name="phone" 
+                                       value="{{ booking.phone }}"
+                                       pattern="254[0-9]{9}"
+                                       placeholder="254712345678"
+                                       required>
+                                <small class="text-muted">Enter the number to receive M-Pesa prompt</small>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="amount" class="form-label">Amount (KES)</label>
+                                <input type="number" class="form-control form-control-lg" 
+                                       id="amount" name="amount" 
+                                       value="{{ booking.estimated_amount }}"
+                                       readonly>
+                            </div>
+
+                            <button type="submit" class="btn btn-hero w-100 btn-lg">
+                                <i class="bi bi-phone"></i> Pay with M-Pesa
+                            </button>
+                        </form>
+
+                        <div class="alert alert-info mt-4">
+                            <i class="bi bi-info-circle"></i> 
+                            <strong>How it works:</strong>
+                            <ol class="mb-0 mt-2">
+                                <li>Click "Pay with M-Pesa" button</li>
+                                <li>Enter your M-Pesa PIN on your phone</li>
+                                <li>You'll receive a confirmation SMS</li>
+                                <li>Your booking will be confirmed automatically</li>
+                            </ol>
+                        </div>
+
+                        <div class="text-center mt-3">
+                            <a href="{% url 'customer_dashboard' %}" class="btn btn-outline-secondary">
+                                <i class="bi bi-arrow-left"></i> Back to Dashboard
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+    document.getElementById('paymentForm').addEventListener('submit', function(e) {
+        const submitBtn = this.querySelector('button[type="submit"]');
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Processing...';
+    });
+</script>
+{% endblock %}

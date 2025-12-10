@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container my-5">
+    <h2 class="text-center mb-4" style="color: orangered;">Your Bookings</h2>
+    
+    {% for booking in bookings %}
+    <div class="service-card p-4 mb-4">
+        <h4>Tracking: {{ booking.tracking_code }}</h4>
+        <p>Date: {{ booking.move_date }} | Amount: KES {{ booking.estimated_amount|floatformat:0 }}</p> 
+        <p>Status: <strong style="color: orangered;">{{ booking.get_status_display }}</strong></p>
+        
+        {% if booking.status == 'pending' %}
+            
+            <a href="{% url 'pay_with_mpesa' booking.booking_id %}" class="btn btn-hero w-100 mb-2">
+                Pay KES {{ booking.estimated_amount|floatformat:0 }} with M-Pesa
+            </a>
+            
+            <form method="post" action="{% url 'cancel_booking' booking.booking_id %}" onsubmit="return confirm('WARNING: Are you sure you want to cancel and permanently delete Booking ID {{ booking.get_short_id }}?');">
+                {% csrf_token %}
+                <button type="submit" class="btn btn-sm w-100" style="background-color: #dc3545; color: white; border: none;">
+                    Cancel & Delete Booking
+                </button>
+            </form>
+
+        {% elif booking.status == 'confirmed' %}
+            <button class="btn-hero" style="background-color: green;" disabled>
+                Paid & Confirmed
+            </button>
+        {% elif booking.status == 'cancelled' %}
+            <button class="btn-hero" style="background-color: red;" disabled>
+                Cancelled
+            </button>
+        {% else %}
+            <span class="badge bg-secondary">{{ booking.get_status_display }}</span>
+        {% endif %}
+
+    </div>
+    {% empty %}
+    <p class="text-center">
+        No bookings yet. <a href="{% url 'quote_calculator' %}">Get your first quote</a>
+    </p>
+    {% endfor %}
+</div>
+{% endblock %}
